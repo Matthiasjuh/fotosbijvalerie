@@ -173,7 +173,13 @@ footer small{display:block;max-width:1220px;margin:44px auto 0;padding-top:20px;
 }
 @media(max-width:600px){
  body{font-size:16px}.row2{grid-template-columns:1fr}
- .shoots,.posts{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ /* shoots en blogs: veegbaar op de telefoon */
+ .shoots,.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .shoots::-webkit-scrollbar,.posts::-webkit-scrollbar{display:none}
+ .shoot,.post{flex:0 0 84%;scroll-snap-align:center}
+ .shoot:hover{transform:none}
+ .swipe{display:flex!important}
  .grid{columns:2;column-gap:10px}.grid button{margin-bottom:10px}
  .facts b{font-size:24px}.pol{width:46%;left:-2%}.heart{width:70px;right:0}
  .track img{height:170px}.fg{grid-template-columns:1fr}
@@ -197,3 +203,9 @@ footer small{display:block;max-width:1220px;margin:44px auto 0;padding-top:20px;
 .alert{background:var(--paper);border-left:3px solid var(--rose);padding:14px 16px;border-radius:8px;margin:0}
 .err{color:var(--rose);font-size:14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.swipe{display:none;justify-content:center;gap:7px;margin-top:4px}
+.swipe i{width:7px;height:7px;border-radius:50%;background:var(--beige);opacity:.5;transition:.3s}
+.swipe i.on{opacity:1;background:var(--acc);width:20px;border-radius:4px}
+.hint{display:none;font-size:14px;color:var(--muted);margin:-24px 0 18px}
+@media(max-width:600px){.hint{display:block}.head{margin-bottom:30px}.band{padding-top:56px;padding-bottom:56px}h2{font-size:34px}}

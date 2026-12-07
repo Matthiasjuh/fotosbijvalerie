@@ -17,4 +17,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-shoot]');i
 const links=menu?[...menu.querySelectorAll('a:not(.btn)')]:[];
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+/* bolletjes onder de veegbare rijen */
+document.querySelectorAll('[data-dots]').forEach(r=>{const d=document.getElementById(r.dataset.dots);if(!d)return;const dots=[...d.children];
+ r.addEventListener('scroll',()=>{const kids=[...r.children];let best=0,bd=1e9;const c=r.scrollLeft+r.clientWidth/2;kids.forEach((k,i)=>{const m=k.offsetLeft+k.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i}});dots.forEach((x,i)=>x.classList.toggle('on',i===best))},{passive:true})});
 }

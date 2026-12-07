@@ -32,7 +32,8 @@
 
 <section class="band linen" id="prijzen"><div class="wrap">
  <div class="head rv"><div><span class="hand">shoots &amp; prijzen</span><h2>{{ site('shoots_title') }}</h2></div><p class="lead">{{ site('shoots_intro') }}</p></div>
- <div class="shoots">
+ <p class="hint">Veeg opzij voor alle shoots →</p>
+ <div class="shoots" data-dots="d1">
  @foreach($shoots as $s)
   <article class="shoot rv">
    @if($s->image)<div class="arch"><img src="{{ img($s->image) }}" alt="{{ $s->name }}" loading="lazy"></div>@endif
@@ -46,6 +47,7 @@
   </article>
  @endforeach
  </div>
+ <div class="swipe" id="d1">@foreach($shoots as $s)<i class="{{ $loop->first ? 'on' : '' }}"></i>@endforeach</div>
 </div></section>
 
 <section class="band mocha"><div class="wrap">
@@ -85,7 +87,8 @@
 @if($posts->count())
 <section class="band linen" id="blog"><div class="wrap">
  <div class="head rv"><div><span class="hand">blog</span><h2>Verhalen en tips</h2></div><a class="btn line" href="{{ route('blog') }}">Alle berichten</a></div>
- <div class="posts">@foreach($posts as $p) @include('site.card', ['p' => $p]) @endforeach</div>
+ <div class="posts" data-dots="d2">@foreach($posts as $p) @include('site.card', ['p' => $p]) @endforeach</div>
+ <div class="swipe" id="d2">@foreach($posts as $p)<i class="{{ $loop->first ? 'on' : '' }}"></i>@endforeach</div>
 </div></section>
 @endif
 
