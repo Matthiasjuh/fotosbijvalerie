@@ -36,7 +36,7 @@ class SiteTest extends TestCase
             ->assertSee('Extra persoon 7.50,-')
             ->assertSee('Boek je een zwangerschaps shoot en een Newborn shoot samen, dan krijg je 10% korting op de Newborn lifestyle fotoshoot.');
         $this->get('/blog')->assertOk();
-        $this->get('/blog/'.Post::first()->slug)->assertOk();
+        $this->get('/blog/'.Post::where('slug', 'wat-trek-je-aan-tijdens-een-gezinsshoot')->first()->slug)->assertOk()->assertSee('Textuur maakt het verschil');
         $this->get('/algemene-voorwaarden')->assertOk()->assertSee('Auteursrecht en gebruik');
     }
 

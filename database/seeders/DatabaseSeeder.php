@@ -61,6 +61,14 @@ class DatabaseSeeder extends Seeder
             Photo::create(['path' => 'photos/valerie.jpg', 'category' => 'Love', 'alt' => 'Valerie met haar camera', 'sort' => 99, 'in_portfolio' => false, 'in_strip' => true]);
         }
 
+        // Volledige blogteksten staan in resources/content/blog/<slug>.md.
+        foreach (Post::where('body', 'like', '%Dit is een voorbeeldbericht%')->get() as $post) {
+            $file = resource_path("content/blog/{$post->slug}.md");
+            if (is_file($file)) {
+                $post->update(['body' => file_get_contents($file)]);
+            }
+        }
+
         if (Post::count() === 0) {
             $posts = [
                 ['Wat trek je aan tijdens een gezinsshoot?', 'Gezinsshoot', 'gezin-2', 'Zachte tinten, stoffen met textuur en kleding die je fijn vindt zitten. Zo stem je jullie outfits op elkaar af.'],
@@ -69,7 +77,7 @@ class DatabaseSeeder extends Seeder
             ];
             foreach ($posts as $i => [$t, $c, $img, $ex]) {
                 Post::create(['title' => $t, 'slug' => Str::slug($t), 'category' => $c, 'excerpt' => $ex, 'image' => "photos/$img.jpg",
-                    'body' => $ex."\n\nDit is een voorbeeldbericht. Valerie vervangt deze tekst via Beheer > Blog.", 'published' => true, 'published_at' => now()->subDays(($i + 1) * 9)]);
+                    'body' => is_file($md = resource_path('content/blog/'.Str::slug($t).'.md')) ? file_get_contents($md) : $ex, 'published' => true, 'published_at' => now()->subDays(($i + 1) * 9)]);
             }
         }
     }

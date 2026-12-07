@@ -209,3 +209,13 @@ footer small{display:block;max-width:1220px;margin:44px auto 0;padding-top:20px;
 .swipe i.on{opacity:1;background:var(--acc);width:20px;border-radius:4px}
 .hint{display:none;font-size:14px;color:var(--muted);margin:-24px 0 18px}
 @media(max-width:600px){.hint{display:block}.head{margin-bottom:30px}.band{padding-top:56px;padding-bottom:56px}h2{font-size:34px}}
+/* blogbericht in dezelfde stijl als de preview */
+.article .cover img{border-radius:999px 999px 18px 18px;aspect-ratio:16/9}
+.article .cover{aspect-ratio:auto;border-radius:0}
+.prose{line-height:1.8}
+.prose>p:first-child{font-size:21px}
+.prose ul{padding-left:0;list-style:none}
+.prose ul li{padding:6px 0 6px 28px;position:relative}
+.prose ul li::before{content:"♡";position:absolute;left:2px;color:var(--acc)}
+.prose strong{font-weight:500;color:var(--acc)}
+@media(max-width:600px){.article .cover img{aspect-ratio:4/5}.prose{font-size:17px}}
