@@ -28,8 +28,10 @@ class DatabaseSeeder extends Seeder
 
         foreach (glob(__DIR__.'/fotos/*.jpg') as $f) {
             $dest = 'photos/'.basename($f);
-            if (! Storage::disk('public')->exists($dest)) {
-                Storage::disk('public')->put($dest, file_get_contents($f));
+            // Vaste startfoto's: bijwerken als er een nieuwere (scherpere) versie in de repo staat.
+            $disk = Storage::disk('public');
+            if (! $disk->exists($dest) || $disk->size($dest) !== filesize($f)) {
+                $disk->put($dest, file_get_contents($f));
             }
         }
 
@@ -59,6 +61,11 @@ class DatabaseSeeder extends Seeder
                 Photo::create(['path' => "photos/$n.jpg", 'category' => $c, 'alt' => $c."shoot door Foto's bij Valerie", 'sort' => $i + 1, 'in_portfolio' => true, 'in_strip' => true]);
             }
             Photo::create(['path' => 'photos/valerie.jpg', 'category' => 'Love', 'alt' => 'Valerie met haar camera', 'sort' => 99, 'in_portfolio' => false, 'in_strip' => true]);
+        }
+
+        // Scherpe foto's uit Valeries galerij (09-12-2026), ook op een bestaande site toevoegen.
+        foreach ([['zwanger-2', 'Zwangerschap'], ['zwanger-3', 'Zwangerschap'], ['zwanger-4', 'Zwangerschap'], ['newborn-2', 'Newborn'], ['newborn-3', 'Newborn']] as $i => [$n, $c]) {
+            Photo::firstOrCreate(['path' => "photos/$n.jpg"], ['category' => $c, 'alt' => $c.'shoot door Valerie fotografie', 'sort' => 20 + $i, 'in_portfolio' => true, 'in_strip' => true]);
         }
 
         // Volledige blogteksten staan in resources/content/blog/<slug>.md.
