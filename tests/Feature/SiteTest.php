@@ -31,7 +31,14 @@ class SiteTest extends TestCase
 
     public function test_publieke_paginas_tonen_prijzen_letterlijk(): void
     {
-        $this->get('/')->assertOk()
+        $this->get('/')->assertOk()->assertSee('Valerie fotografie')->assertSee('Loveshoot')
+            ->assertDontSee('Echte momenten in zacht')->assertDontSee('hoi!');
+        foreach (['/over-mij', '/bruiloft', '/portfolio', '/contact'] as $url) {
+            $this->get($url)->assertOk()->assertSee('aria-controls="menu"', false);
+        }
+        $this->get('/over-mij')->assertSee('<figcaption>Valerie</figcaption>', false);
+        $this->get('/contact?shoot=Gezinsshoot')->assertSee('<option selected>Gezinsshoot</option>', false);
+        $this->get('/fotoshoots')->assertOk()
             ->assertSee('Loveshoot')->assertSee('€225,-', false)->assertSee('€250,-', false)->assertSee('€ 225,-', false)
             ->assertSee('Extra persoon 7.50,-')
             ->assertSee('Boek je een zwangerschaps shoot en een Newborn shoot samen, dan krijg je 10% korting op de Newborn lifestyle fotoshoot.');
@@ -43,7 +50,8 @@ class SiteTest extends TestCase
     public function test_contactformulier_slaat_aanvraag_op(): void
     {
         $this->post('/contact', ['name' => 'Sanne de Vries', 'email' => 'sanne@example.com', 'shoot' => 'Gezinsshoot', 'message' => 'Hoi!'])
-            ->assertRedirect();
+            ->assertRedirect('/contact');
+        $this->get('/contact')->assertSee('Dank je wel, Sanne');
         $this->assertDatabaseHas('inquiries', ['email' => 'sanne@example.com', 'shoot' => 'Gezinsshoot']);
         $this->post('/contact', ['name' => 'Bot', 'email' => 'bot@example.com', 'website' => 'spam']);
         $this->assertSame(1, Inquiry::count());
@@ -66,8 +74,14 @@ class SiteTest extends TestCase
 
     public function test_teksten_aanpassen_komt_op_site(): void
     {
-        $this->actingAs($this->admin())->post('/beheer/teksten', ['hero_title' => 'Nieuwe titel van Valerie', 'email' => 'v@example.com'])->assertRedirect();
-        $this->get('/')->assertSee('Nieuwe titel van Valerie')->assertSee('v@example.com');
+        $this->actingAs($this->admin())->post('/beheer/teksten', ['about_title' => 'Nieuwe titel van Valerie', 'site_name' => 'Valerie Test', 'email' => 'v@example.com'])->assertRedirect();
+        $this->get('/over-mij')->assertSee('Nieuwe titel van Valerie')->assertSee('v@example.com')->assertSee('Valerie Test');
+
+        $this->actingAs($this->admin())->post('/beheer/teksten', ['upload_logo' => UploadedFile::fake()->image('logo.png', 400, 120)])->assertRedirect();
+        $logo = Setting::get('logo');
+        $this->assertStringEndsWith('.png', $logo);
+        Storage::disk('public')->assertExists($logo);
+        $this->get('/')->assertSee(img($logo), false);
     }
 
     public function test_shoot_toevoegen_wijzigen_verwijderen(): void
@@ -79,9 +93,9 @@ class SiteTest extends TestCase
         Storage::disk('public')->assertExists($s->image);
         [$w] = getimagesizefromstring(Storage::disk('public')->get($s->image));
         $this->assertSame(2000, $w);
-        $this->get('/')->assertSee('Kerstshoot')->assertSee('€95,-', false);
+        $this->get('/fotoshoots')->assertSee('Kerstshoot')->assertSee('€95,-', false);
         $this->actingAs($u)->put("/beheer/shoots/{$s->id}", ['name' => 'Kerstshoot', 'price' => '€95,-'])->assertRedirect();
-        $this->get('/')->assertDontSee('Kerstshoot');
+        $this->get('/fotoshoots')->assertDontSee('Kerstshoot');
         $this->actingAs($u)->delete("/beheer/shoots/{$s->id}")->assertRedirect();
         $this->assertNull(Shoot::find($s->id));
     }

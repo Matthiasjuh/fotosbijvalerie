@@ -12,18 +12,18 @@ return [
     'categories' => ['Love', 'Zwangerschap', 'Newborn', 'Gezin', 'Bruiloft'],
 
     'groups' => [
-        'Bovenaan de homepage' => [
-            'hero_kicker' => ['Kleine tekst in handschrift', 'line'],
-            'hero_title' => ['Grote titel', 'line'],
-            'hero_text' => ['Introductietekst', 'text'],
-            'hero_photo' => ['Grote foto', 'photo'],
-            'hero_polaroid' => ['Polaroid-foto', 'photo'],
-            'hero_polaroid_text' => ['Tekst onder de polaroid', 'line'],
+        'Naam en logo' => [
+            'site_name' => ['Naam van je bedrijf', 'line'],
+            'logo' => ['Logo (leeg = je naam in letters)', 'photo'],
+        ],
+        'Homepage' => [
+            'hero_photo' => ['Grote foto bovenaan', 'photo'],
+            'intro_text' => ['Korte tekst onder de grote foto', 'text'],
         ],
         'Over mij' => [
             'about_title' => ['Titel', 'line'],
             'about_text' => ['Tekst (lege regel = nieuwe alinea)', 'text'],
-            'about_photo' => ['Foto van jezelf', 'photo'],
+            'about_photo' => ['Foto van jezelf (met "Valerie" erbij)', 'photo'],
             'about_sign' => ['Ondertekening', 'line'],
         ],
         'Shoots' => [
@@ -49,14 +49,12 @@ return [
     ],
 
     'defaults' => [
-        'hero_kicker' => 'met liefde vastgelegd',
-        'hero_title' => 'Echte momenten in zacht, warm licht',
-        'hero_text' => 'Voor jullie samen, een groeiende buik, die allereerste dagen en het hele gezin. Ontspannen shoots op een plek die bij jullie past, zodat je later terugkijkt en het gevoel weer voelt.',
+        'site_name' => 'Valerie fotografie',
+        'logo' => '',
         'hero_photo' => 'photos/zwanger-koppel-1.jpg',
-        'hero_polaroid' => 'photos/newborn-1.jpg',
-        'hero_polaroid_text' => 'welkom kleintje',
-        'about_title' => 'Ik ben Valerie, en ik hou van echte momenten',
-        'about_text' => "Een blik die alles zegt, een kleine hand om een grote vinger, de slappe lach tussen twee poses door. Dat zijn de momenten die ik voor jullie wil vastleggen. Geen stijve poses, maar gewoon jullie, op je mooist.\n\nTijdens de shoot neem ik alle tijd. Ik geef je rustig aanwijzingen, zodat je je op je gemak voelt en de camera vergeet. Het resultaat zijn foto's met zacht licht, warme tinten en heel veel gevoel.",
+        'intro_text' => 'Love-, zwangerschaps-, newborn-, gezins- en bruiloftsfotografie.',
+        'about_title' => 'Over mij',
+        'about_text' => 'Hier komt binnenkort mijn verhaal.',
         'about_photo' => 'photos/valerie.jpg',
         'about_sign' => 'Liefs, Valerie',
         'shoots_title' => 'Kies de shoot die bij jullie past',

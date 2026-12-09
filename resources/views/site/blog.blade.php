@@ -1,7 +1,7 @@
 @extends('site.layout')
-@section('title', "Blog | Foto's bij Valerie")
+@section('title', 'Blog')
 @section('content')
-<section class="page-hero"><span class="hand">blog</span><h1>Verhalen en tips</h1><p class="lead">Achter de schermen van mijn shoots, en tips om je goed voor te bereiden.</p></section>
+<section class="page-hero"><p class="kicker">blog</p><h1>Verhalen en tips</h1><p class="lead">Achter de schermen van mijn shoots, en tips om je goed voor te bereiden.</p></section>
 <section class="band" style="padding-top:20px"><div class="wrap">
  @if($posts->count())
  <div class="posts">@foreach($posts as $p) @include('site.card', ['p' => $p]) @endforeach</div>

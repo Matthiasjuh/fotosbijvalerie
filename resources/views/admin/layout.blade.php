@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>@yield('title', 'Beheer') · Foto's bij Valerie</title>
+<title>@yield('title', 'Beheer') · {{ site('site_name') }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&family=Sacramento&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
 </head>
@@ -13,7 +13,7 @@
 <div id="mnav"><a class="logo" href="{{ route('admin.dashboard') }}">beheer</a><button type="button" onclick="document.querySelector('aside').classList.toggle('open')">Menu</button></div>
 <div class="app">
  <aside>
-  <a class="logo" href="{{ route('admin.dashboard') }}">foto's bij Valerie</a>
+  <a class="logo" href="{{ route('admin.dashboard') }}">{{ site('site_name') }}</a>
   @foreach([
     ['admin.dashboard', 'Overzicht', 'admin.dashboard'],
     ['admin.inquiries', 'Aanvragen', 'admin.inquiries'],
