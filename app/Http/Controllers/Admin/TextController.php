@@ -22,7 +22,10 @@ class TextController extends Controller
                 if ($type === 'photo') {
                     if ($request->hasFile("upload_$key")) {
                         $request->validate(["upload_$key" => 'image|max:20480']);
-                        Setting::put($key, Images::store($request->file("upload_$key")));
+                        // Een logo blijft zoals het is (png houdt zijn doorzichtige achtergrond).
+                        Setting::put($key, $key === 'logo'
+                            ? $request->file("upload_$key")->store('logo', 'public')
+                            : Images::store($request->file("upload_$key")));
                     } elseif ($request->filled($key)) {
                         Setting::put($key, $request->input($key));
                     }

@@ -13,14 +13,48 @@ use Illuminate\Support\Facades\Mail;
 
 class SiteController extends Controller
 {
+    private function shootList()
+    {
+        return Shoot::where('active', true)->orderBy('sort')->orderBy('id')->get();
+    }
+
+    private function portfolioPhotos()
+    {
+        return Photo::where('in_portfolio', true)->orderBy('sort')->orderByDesc('id')->get();
+    }
+
     public function home()
     {
         return view('site.home', [
-            'shoots' => Shoot::where('active', true)->orderBy('sort')->orderBy('id')->get(),
-            'photos' => Photo::where('in_portfolio', true)->orderBy('sort')->orderByDesc('id')->get(),
-            'strip' => Photo::where('in_strip', true)->orderBy('sort')->orderByDesc('id')->take(12)->get(),
+            'shoots' => $this->shootList(),
+            'photos' => $this->portfolioPhotos()->take(6),
             'posts' => Post::live()->take(3)->get(),
         ]);
+    }
+
+    public function about()
+    {
+        return view('site.about');
+    }
+
+    public function shoots()
+    {
+        return view('site.shoots', ['shoots' => $this->shootList()]);
+    }
+
+    public function wedding()
+    {
+        return view('site.wedding', ['photos' => $this->portfolioPhotos()->where('category', 'Bruiloft')->take(6)]);
+    }
+
+    public function portfolio()
+    {
+        return view('site.portfolio', ['photos' => $this->portfolioPhotos()]);
+    }
+
+    public function contactPage(Request $request)
+    {
+        return view('site.contact', ['shoots' => $this->shootList(), 'chosen' => (string) $request->query('shoot', '')]);
     }
 
     public function blog()
@@ -47,7 +81,7 @@ class SiteController extends Controller
     {
         // Honeypot: echte bezoekers zien dit veld niet.
         if ($request->filled('website')) {
-            return back()->with('sent', true);
+            return redirect()->route('contact.show')->with('sent', true);
         }
 
         $data = $request->validate([
@@ -74,6 +108,6 @@ class SiteController extends Controller
             Log::warning('Aanvraag-mail niet verstuurd: '.$e->getMessage());
         }
 
-        return redirect(url('/').'#contact')->with('sent', $inq->name);
+        return redirect()->route('contact.show')->with('sent', $inq->name);
     }
 }

@@ -5,6 +5,11 @@ use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'home'])->name('home');
+Route::get('/over-mij', [SiteController::class, 'about'])->name('about');
+Route::get('/fotoshoots', [SiteController::class, 'shoots'])->name('shoots');
+Route::get('/bruiloft', [SiteController::class, 'wedding'])->name('wedding');
+Route::get('/portfolio', [SiteController::class, 'portfolio'])->name('portfolio');
+Route::get('/contact', [SiteController::class, 'contactPage'])->name('contact.show');
 Route::get('/blog', [SiteController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug}', [SiteController::class, 'post'])->name('post');
 Route::get('/algemene-voorwaarden', [SiteController::class, 'terms'])->name('terms');
