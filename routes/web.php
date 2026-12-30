@@ -29,6 +29,8 @@ Route::prefix('beheer')->name('admin.')->group(function () {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
         Route::get('/teksten', [Admin\TextController::class, 'edit'])->name('texts');
         Route::post('/teksten', [Admin\TextController::class, 'update']);
+        Route::get('/instellingen', [Admin\TextController::class, 'settings'])->name('settings');
+        Route::post('/instellingen', [Admin\TextController::class, 'update']);
         Route::get('/voorwaarden', [Admin\TextController::class, 'terms'])->name('terms');
         Route::post('/voorwaarden', [Admin\TextController::class, 'saveTerms']);
         Route::resource('shoots', Admin\ShootController::class)->except('show');

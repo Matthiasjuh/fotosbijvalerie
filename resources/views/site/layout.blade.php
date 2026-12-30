@@ -10,10 +10,11 @@
 <meta property="og:image" content="{{ url(img(site('hero_photo'))) }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="{{ \App\Support\Theme::fontsUrl() }}" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
+@if($themeCss = \App\Support\Theme::css())<style>{!! $themeCss !!}</style>@endif
 </head>
-<body class="@yield('body')">
+<body class="@yield('body') {{ \App\Support\Theme::noScript() ? 'no-script' : '' }}">
 @php($nav = [
     ['home', 'Home'], ['about', 'Over mij'], ['portfolio', 'Portfolio'], ['blog', 'Blog'],
     ['wedding', 'Trouwen'], ['shoots', 'Aanbod'], ['contact.show', 'Contact'],
@@ -43,7 +44,7 @@
  <div class="fg">
   <div><a class="logo" href="{{ route('home') }}">@if(site('logo'))<img src="{{ img(site('logo')) }}" alt="{{ $name }}">@else{{ $name }}@endif</a><p>{{ site('footer_text') }}</p><p><a class="link" href="{{ route('meet') }}">{{ site('meet_button') }}</a></p></div>
   <div><h4>Pagina's</h4>@foreach($nav as [$r, $label])<a href="{{ route($r) }}">{{ $label }}</a><br>@endforeach</div>
-  <div><h4>Contact</h4><a href="mailto:{{ site('email') }}">{{ site('email') }}</a><br>{{ site('phone') }}<br><a href="https://www.instagram.com/{{ site('instagram') }}/" rel="noopener">{{ '@'.site('instagram') }}</a><br>{{ site('region') }}</div>
+  <div><h4>Contact</h4><a href="mailto:{{ site('email') }}">{{ site('email') }}</a><br>{{ site('phone') }}<br><a href="https://www.instagram.com/{{ site('instagram') }}/" rel="noopener">{{ '@'.site('instagram') }}</a>@if(site('address'))<br>{!! nl2br(e(site('address'))) !!}@endif<br>{{ site('region') }}</div>
  </div>
  <small>© {{ date('Y') }} {{ $name }} @if(site('kvk')) · KvK {{ site('kvk') }} @endif @if(site('btw')) · Btw {{ site('btw') }} @endif · <a href="{{ route('terms') }}">Algemene voorwaarden</a></small>
 </footer>

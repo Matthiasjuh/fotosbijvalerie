@@ -13,8 +13,10 @@
   <a href="{{ route('admin.photos') }}"><b>Foto's toevoegen</b><span>Uploaden naar je portfolio</span></a>
   <a href="{{ route('admin.shoots.create') }}"><b>Nieuwe shoot of aanbieding</b><span>Met prijs en foto</span></a>
   <a href="{{ route('admin.texts') }}"><b>Teksten aanpassen</b><span>Elke pagina van je website</span></a>
+  @if(config('site.documents_enabled'))
   <a href="{{ route('admin.documents.create', ['soort' => 'offerte']) }}"><b>Nieuwe offerte</b><span>Netjes, met je eigen gegevens</span></a>
   <a href="{{ route('admin.documents.create', ['soort' => 'factuur']) }}"><b>Nieuwe factuur</b><span>Afdrukken of opslaan als pdf</span></a>
+  @endif
  </div>
 </div>
 <div class="card">

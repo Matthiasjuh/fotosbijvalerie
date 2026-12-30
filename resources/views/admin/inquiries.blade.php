@@ -8,7 +8,7 @@
    <div><b>{{ $i->name }}</b> @if($i->type === 'kennismaking')<span class="pill meet">kennismaking</span>@endif @if(! $i->handled)<span class="pill new">nieuw</span>@endif<br><span style="color:var(--muted);font-size:14px">{{ $i->created_at->translatedFormat('l j F Y, H:i') }}</span></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     <a class="btn sm" href="mailto:{{ $i->email }}?subject={{ rawurlencode($i->type === 'kennismaking' ? 'Kennismaken' : 'Je aanvraag voor een '.($i->shoot ?: 'fotoshoot')) }}">Beantwoorden</a>
-    <a class="btn sm line" href="{{ route('admin.documents.create', ['soort' => 'offerte', 'aanvraag' => $i->id]) }}">Maak offerte</a>
+    @if(config('site.documents_enabled'))<a class="btn sm line" href="{{ route('admin.documents.create', ['soort' => 'offerte', 'aanvraag' => $i->id]) }}">Maak offerte</a>@endif
     <form method="post" action="{{ route('admin.inquiries.toggle', $i) }}">@csrf<button class="btn sm line">{{ $i->handled ? 'Terug naar nieuw' : 'Afgehandeld' }}</button></form>
     <form method="post" action="{{ route('admin.inquiries.destroy', $i) }}" data-confirm="Aanvraag van {{ $i->name }} verwijderen?">@csrf @method('DELETE')<button class="btn sm del">Verwijderen</button></form>
    </div>

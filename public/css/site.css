@@ -219,3 +219,5 @@ footer small a{color:var(--muted);text-decoration:underline}
  .band{padding-top:56px;padding-bottom:56px}
  .filters{gap:4px 18px}
 }
+.no-script .script,.no-script .sig,.no-script .me figcaption{font-style:italic;font-size:clamp(20px,2vw,26px);letter-spacing:.02em}
+.no-script .step::before{font:italic 30px/1 var(--serif)}

@@ -158,3 +158,10 @@ label.inline select{min-height:38px;width:auto;padding:6px 10px}
  .app{display:block}main{padding:0;max-width:none}
  .paper{border:0;padding:0;max-width:none}
 }
+.colorf{display:flex;align-items:center;gap:12px;font-weight:400}
+.colorf input{width:52px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;flex:none}
+.themeprev{--bg:#fff;--soft:#faf5ef;--ink:#5a4036;--acc:#7b5e57;--beige:#e8d9c8;--serif:"Cormorant Garamond",serif;--sans:Jost,sans-serif;--script:Allura,cursive;background:var(--bg);color:var(--ink);border:1px solid var(--beige);border-radius:12px;padding:20px;margin-bottom:16px;text-align:center}
+.themeprev .s{display:block;font:34px/1 var(--script);color:var(--acc)}
+.themeprev b{display:block;font:400 34px/1.2 var(--serif)}
+.themeprev p{font:300 16px var(--sans);margin:6px 0 12px}
+.themeprev i{display:inline-block;font:400 12px var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;background:var(--acc);color:#fff;padding:10px 22px}

@@ -22,6 +22,7 @@
     ['admin.posts.index', 'Blog', 'admin.posts.*'],
     ['admin.shoots.index', 'Aanbod (shoots)', 'admin.shoots.*'],
     ['admin.documents.index', 'Facturen en offertes', 'admin.documents.*'],
+    ['admin.settings', 'Instellingen', 'admin.settings'],
     ['admin.terms', 'Algemene voorwaarden', 'admin.terms'],
   ] as [$r, $label, $pat])
    <a class="nv {{ request()->routeIs($pat) ? 'on' : '' }}" href="{{ route($r) }}">{{ $label }} @if($r === 'admin.inquiries' && $open)<span class="badge">{{ $open }}</span>@endif</a>
@@ -39,6 +40,7 @@
  </main>
 </div>
 <script>
+document.querySelectorAll('[data-confirm-btn]').forEach(b=>b.addEventListener('click',e=>{if(!confirm(b.dataset.confirmBtn))e.preventDefault()}));
 document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm(f.dataset.confirm))e.preventDefault()}));
 document.querySelectorAll('input[type=file][data-preview]').forEach(i=>i.addEventListener('change',()=>{const t=document.getElementById(i.dataset.preview);if(t&&i.files[0]){t.src=URL.createObjectURL(i.files[0]);t.hidden=false}}));
 </script>

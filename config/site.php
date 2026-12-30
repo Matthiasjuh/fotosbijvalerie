@@ -9,6 +9,10 @@ return [
     'admin_email' => env('ADMIN_EMAIL', 'valerie@fotosbijvalerie.nl'),
     'admin_password' => env('ADMIN_PASSWORD'),
 
+    // Facturen en offertes: uit tot Valerie een ingeschreven bedrijf heeft (Matthias, 30-12-2026).
+    // Weer aanzetten: SITE_DOCUMENTS=true in .env (en php artisan config:cache).
+    'documents_enabled' => (bool) env('SITE_DOCUMENTS', false),
+
     'categories' => ['Love', 'Zwangerschap', 'Newborn', 'Gezin', 'Bruiloft'],
 
     /*
@@ -25,9 +29,57 @@ return [
 
     /*
     | Per pagina: [label, soort]. Soort: line (één regel), text (meerdere regels),
-    | photo (foto), select:<a>|<b> (keuze).
+    | photo (foto), select (keuze uit 'options' hieronder), color (kleur, #rrggbb).
     */
+    /*
+    | Keuzes voor 'select'-velden. Lettertypes komen van Google Fonts: [label, css-naam, google-familie].
+    | De eerste is steeds de huidige stijl (Valerie, 30-12-2026).
+    */
+    'options' => [
+        'vat_mode' => ['kor' => 'Geen btw (kleineondernemersregeling)', '21' => '21% btw (zit in je prijzen)'],
+        'theme_font_head' => [
+            'cormorant' => ['Cormorant Garamond (standaard)', '"Cormorant Garamond",Georgia,serif', 'Cormorant+Garamond:ital,wght@0,400;0,500;1,400'],
+            'playfair' => ['Playfair Display', '"Playfair Display",Georgia,serif', 'Playfair+Display:ital,wght@0,400;0,500;1,400'],
+            'lora' => ['Lora', 'Lora,Georgia,serif', 'Lora:ital,wght@0,400;0,500;1,400'],
+            'baskerville' => ['Libre Baskerville', '"Libre Baskerville",Georgia,serif', 'Libre+Baskerville:ital@0;1'],
+            'marcellus' => ['Marcellus', 'Marcellus,Georgia,serif', 'Marcellus'],
+            'gilda' => ['Gilda Display', '"Gilda Display",Georgia,serif', 'Gilda+Display'],
+        ],
+        'theme_font_body' => [
+            'jost' => ['Jost (standaard)', 'Jost,system-ui,sans-serif', 'Jost:wght@300;400'],
+            'lato' => ['Lato', 'Lato,system-ui,sans-serif', 'Lato:wght@300;400'],
+            'montserrat' => ['Montserrat', 'Montserrat,system-ui,sans-serif', 'Montserrat:wght@300;400'],
+            'raleway' => ['Raleway', 'Raleway,system-ui,sans-serif', 'Raleway:wght@300;400'],
+            'nunito' => ['Nunito Sans', '"Nunito Sans",system-ui,sans-serif', 'Nunito+Sans:wght@300;400'],
+            'karla' => ['Karla', 'Karla,system-ui,sans-serif', 'Karla:wght@300;400'],
+        ],
+        'theme_font_script' => [
+            'allura' => ['Allura (standaard)', 'Allura,cursive', 'Allura'],
+            'greatvibes' => ['Great Vibes', '"Great Vibes",cursive', 'Great+Vibes'],
+            'parisienne' => ['Parisienne', 'Parisienne,cursive', 'Parisienne'],
+            'pinyon' => ['Pinyon Script', '"Pinyon Script",cursive', 'Pinyon+Script'],
+            'sacramento' => ['Sacramento', 'Sacramento,cursive', 'Sacramento'],
+            'mrsdelafield' => ['Mrs Saint Delafield', '"Mrs Saint Delafield",cursive', 'Mrs+Saint+Delafield'],
+            'none' => ['Geen sierletter (schuin in de titelletter)', null, null],
+        ],
+    ],
+
+    // Deze groepen staan op Beheer > Instellingen, de rest op Pagina's en teksten.
+    'settings_groups' => ['Gegevens', 'Uitstraling', 'Facturen en offertes'],
+
+    'theme_keys' => ['theme_font_head', 'theme_font_body', 'theme_font_script', 'theme_ink', 'theme_accent', 'theme_beige', 'theme_soft', 'theme_bg'],
+
     'groups' => [
+        'Uitstraling' => [
+            'theme_font_head' => ['Letter voor titels', 'select'],
+            'theme_font_body' => ['Letter voor gewone tekst', 'select'],
+            'theme_font_script' => ['Sierletter (de kleine sierlijke woordjes)', 'select'],
+            'theme_ink' => ['Kleur van de tekst', 'color'],
+            'theme_accent' => ['Accentkleur (knoppen, sierwoorden)', 'color'],
+            'theme_beige' => ['Kleur van lijntjes en kaders', 'color'],
+            'theme_soft' => ['Kleur van de lichte vlakken', 'color'],
+            'theme_bg' => ['Achtergrond', 'color'],
+        ],
         'Algemeen' => [
             'site_name' => ['Naam van je bedrijf', 'line'],
             'logo' => ['Logo (leeg = je naam in letters)', 'photo'],
@@ -101,6 +153,7 @@ return [
             'email' => ['E-mailadres (hier komen ook de aanvragen binnen)', 'line'],
             'phone' => ['Telefoon / WhatsApp', 'line'],
             'instagram' => ['Instagram-naam (zonder @)', 'line'],
+            'address' => ['Adres (leeg = niet tonen op de website)', 'text'],
             'region' => ['Regio', 'line'],
             'kvk' => ['KvK-nummer (leeg = niet tonen)', 'line'],
             'btw' => ['Btw-nummer (leeg = niet tonen)', 'line'],
@@ -109,7 +162,7 @@ return [
             'invoice_name' => ['Naam op facturen (leeg = je bedrijfsnaam)', 'line'],
             'invoice_address' => ['Adres op facturen (straat, postcode en plaats)', 'text'],
             'iban' => ['IBAN (rekeningnummer)', 'line'],
-            'vat_mode' => ['Btw op facturen', 'select:kor|21'],
+            'vat_mode' => ['Btw op facturen', 'select'],
             'payment_days' => ['Betaaltermijn in dagen', 'line'],
             'quote_days' => ['Offerte geldig (dagen)', 'line'],
             'invoice_footer' => ['Tekst onderaan elke factuur en offerte', 'text'],
@@ -137,9 +190,18 @@ return [
         'phone' => '06 12 34 56 78',
         'instagram' => 'fotosbijvalerie',
         'region' => 'Binnen 1 uur vanaf 3247 BN',
+        'address' => '',
         'kvk' => '',
         'btw' => '',
         'terms' => '',
+        'theme_font_head' => 'cormorant',
+        'theme_font_body' => 'jost',
+        'theme_font_script' => 'allura',
+        'theme_ink' => '#5a4036',
+        'theme_accent' => '#7b5e57',
+        'theme_beige' => '#e8d9c8',
+        'theme_soft' => '#faf5ef',
+        'theme_bg' => '#ffffff',
         'book_button' => 'Boek een shoot',
         'footer_text' => 'Love-, zwangerschaps-, newborn-, gezins- en bruiloftsfotografie.',
         'home_script' => 'welkom',

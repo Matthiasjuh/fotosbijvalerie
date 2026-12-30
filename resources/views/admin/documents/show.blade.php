@@ -73,6 +73,6 @@
  @if(site('invoice_footer'))<p class="psign">{{ site('invoice_footer') }}</p>@endif
 </article>
 @if(! site('iban') || ! site('invoice_address'))
-<p class="help noprint" style="margin-top:16px">Je adres of IBAN staat nog niet op je facturen. Vul ze in bij <a href="{{ route('admin.texts') }}#facturen-en-offertes">Pagina's en teksten → Facturen en offertes</a>.</p>
+<p class="help noprint" style="margin-top:16px">Je adres of IBAN staat nog niet op je facturen. Vul ze in bij <a href="{{ route('admin.settings') }}#facturen-en-offertes">Instellingen → Facturen en offertes</a>.</p>
 @endif
 @endsection

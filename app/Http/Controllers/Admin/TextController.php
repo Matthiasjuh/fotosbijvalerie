@@ -12,11 +12,24 @@ class TextController extends Controller
 {
     public function edit()
     {
-        return view('admin.texts', ['photos' => Photo::orderBy('sort')->orderByDesc('id')->get()]);
+        return view('admin.texts', ['photos' => Photo::orderBy('sort')->orderByDesc('id')->get(), 'settingsPage' => false]);
+    }
+
+    public function settings()
+    {
+        return view('admin.texts', ['photos' => Photo::orderBy('sort')->orderByDesc('id')->get(), 'settingsPage' => true]);
     }
 
     public function update(Request $request)
     {
+        if ($request->boolean('reset_theme')) {
+            foreach (config('site.theme_keys') as $k) {
+                Setting::put($k, null);
+            }
+
+            return back()->with('ok', 'Letters en kleuren staan weer op de standaard.');
+        }
+
         foreach (config('site.groups') as $fields) {
             foreach ($fields as $key => [$label, $type]) {
                 if ($type === 'photo') {
@@ -30,6 +43,12 @@ class TextController extends Controller
                         Setting::put($key, $request->input($key));
                     }
 
+                    continue;
+                }
+                if ($type === 'color' && ! preg_match('/^#[0-9a-fA-F]{6}$/', (string) $request->input($key))) {
+                    continue;
+                }
+                if ($type === 'select' && $request->has($key) && ! array_key_exists((string) $request->input($key), config("site.options.$key", []))) {
                     continue;
                 }
                 if ($request->has($key)) {
