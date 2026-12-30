@@ -52,6 +52,7 @@ Route::prefix('beheer')->name('admin.')->group(function () {
         Route::post('/facturen/{document}/status', [Admin\DocumentController::class, 'status'])->name('documents.status');
         Route::post('/facturen/{document}/factuur', [Admin\DocumentController::class, 'convert'])->name('documents.convert');
         Route::delete('/facturen/{document}', [Admin\DocumentController::class, 'destroy'])->name('documents.destroy');
+        Route::get('/statistieken', Admin\StatsController::class)->name('stats');
         Route::get('/account', [Admin\AuthController::class, 'account'])->name('account');
         Route::post('/account', [Admin\AuthController::class, 'password']);
     });

@@ -165,3 +165,13 @@ label.inline select{min-height:38px;width:auto;padding:6px 10px}
 .themeprev b{display:block;font:400 34px/1.2 var(--serif)}
 .themeprev p{font:300 16px var(--sans);margin:6px 0 12px}
 .themeprev i{display:inline-block;font:400 12px var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;background:var(--acc);color:#fff;padding:10px 22px}
+/* Statistieken */
+.chart{display:flex;align-items:flex-end;gap:2px;height:180px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chart .bar{flex:1;height:100%;display:flex;align-items:flex-end;min-width:2px}
+.chart .bar i{display:block;width:100%;background:var(--beige);border-radius:4px 4px 0 0}
+.chart .bar:hover i{background:var(--mocha)}
+.chart-x{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:6px 4px}
+.tbl td{border-bottom:1px solid var(--line);padding:6px 4px;font-variant-numeric:tabular-nums}
+.card .row+.row{margin-top:8px}
