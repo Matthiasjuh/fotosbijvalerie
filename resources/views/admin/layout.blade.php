@@ -17,6 +17,7 @@
   @foreach([
     ['admin.dashboard', 'Overzicht', 'admin.dashboard'],
     ['admin.inquiries', 'Aanvragen', 'admin.inquiries'],
+    ['admin.stats', 'Statistieken', 'admin.stats'],
     ['admin.texts', "Pagina's en teksten", 'admin.texts'],
     ['admin.photos', "Foto's", 'admin.photos'],
     ['admin.posts.index', 'Blog', 'admin.posts.*'],
