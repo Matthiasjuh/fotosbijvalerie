@@ -26,7 +26,7 @@ Route::prefix('beheer')->name('admin.')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [Admin\AuthController::class, 'logout'])->name('logout');
-        Route::get('/', Admin\DashboardController::class)->name('dashboard');
+        Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/teksten', [Admin\TextController::class, 'edit'])->name('texts');
         Route::post('/teksten', [Admin\TextController::class, 'update']);
         Route::get('/instellingen', [Admin\TextController::class, 'settings'])->name('settings');
@@ -52,6 +52,7 @@ Route::prefix('beheer')->name('admin.')->group(function () {
         Route::post('/facturen/{document}/status', [Admin\DocumentController::class, 'status'])->name('documents.status');
         Route::post('/facturen/{document}/factuur', [Admin\DocumentController::class, 'convert'])->name('documents.convert');
         Route::delete('/facturen/{document}', [Admin\DocumentController::class, 'destroy'])->name('documents.destroy');
+        Route::post('/slot', [Admin\DashboardController::class, 'lock'])->name('lock');
         Route::get('/statistieken', Admin\StatsController::class)->name('stats');
         Route::get('/account', [Admin\AuthController::class, 'account'])->name('account');
         Route::post('/account', [Admin\AuthController::class, 'password']);

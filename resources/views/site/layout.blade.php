@@ -15,6 +15,7 @@
 @if($themeCss = \App\Support\Theme::css())<style>{!! $themeCss !!}</style>@endif
 </head>
 <body class="@yield('body') {{ \App\Support\Theme::noScript() ? 'no-script' : '' }}">
+@if(auth()->check() && \App\Support\SiteLock::on())<div style="background:#4a3732;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center">Je site staat op slot: alleen jij ziet dit omdat je bent ingelogd. <a href="{{ route('admin.dashboard') }}" style="color:#f1e2d6">Slot eraf halen</a></div>@endif
 @php($nav = [
     ['home', 'Home'], ['about', 'Over mij'], ['portfolio', 'Portfolio'], ['blog', 'Blog'],
     ['wedding', 'Trouwen'], ['shoots', 'Aanbod'], ['contact.show', 'Contact'],

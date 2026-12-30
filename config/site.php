@@ -80,6 +80,12 @@ return [
             'theme_soft' => ['Kleur van de lichte vlakken', 'color'],
             'theme_bg' => ['Achtergrond', 'color'],
         ],
+        'Slot (binnenkort-pagina)' => [
+            'lock_script' => ['Sierwoord', 'line'],
+            'lock_title' => ['Titel', 'line'],
+            'lock_text' => ['Tekst', 'text'],
+            'lock_photo' => ['Foto op de achtergrond (wazig, met een kijkgaatje)', 'photo'],
+        ],
         'Algemeen' => [
             'site_name' => ['Naam van je bedrijf', 'line'],
             'logo' => ['Logo (leeg = je naam in letters)', 'photo'],
@@ -170,6 +176,13 @@ return [
     ],
 
     'defaults' => [
+        // Slot op de site (Matthias, 30-12-2026): staat aan tot Valerie het in het beheer uitzet.
+        // In tests standaard uit (phpunit.xml: SITE_LOCKED_DEFAULT=0).
+        'site_locked' => env('SITE_LOCKED_DEFAULT', '1'),
+        'lock_script' => 'binnenkort',
+        'lock_title' => 'Er wordt iets moois ontwikkeld',
+        'lock_text' => 'Achter dit gordijn krijgt mijn nieuwe website zijn laatste details. Nog even geduld, het is bijna zover.',
+        'lock_photo' => 'photos/zwanger-koppel-1.jpg',
         'site_name' => 'Valerie fotografie',
         'logo' => '',
         'hero_photo' => 'photos/zwanger-koppel-1.jpg',
