@@ -2,6 +2,19 @@
 @section('title', 'Overzicht')
 @section('content')
 <div class="top"><div><h1>Hoi Valerie!</h1><p>Hier pas je alles op je website zelf aan. Wijzigingen staan meteen online.</p></div><a class="btn line" href="{{ route('home') }}" target="_blank" rel="noopener">Bekijk website ↗</a></div>
+<div class="card lockcard {{ $locked ? 'is-locked' : '' }}">
+ <div class="lk-ic" aria-hidden="true">@if($locked)<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>@else<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>@endif</div>
+ <div class="t">
+  @if($locked)
+   <h2>Je website staat op slot</h2>
+   <p>Bezoekers zien nu een mysterieuze binnenkort-pagina. Jij ziet de echte site omdat je bent ingelogd. <a href="{{ route('home') }}" target="_blank" rel="noopener">Bekijk je site</a> · <a href="{{ route('admin.texts') }}#slot-binnenkort-pagina">Tekst en foto van de slotpagina aanpassen</a></p>
+  @else
+   <h2>Je website is open</h2>
+   <p>Iedereen kan je site bekijken. Wil je nog even schaven zonder dat iemand meekijkt? Zet hem dan weer op slot.</p>
+  @endif
+ </div>
+ <form method="post" action="{{ route('admin.lock') }}" @if($locked) data-confirm="Het slot eraf halen? Dan is je website meteen voor iedereen te zien." @endif>@csrf<input type="hidden" name="on" value="{{ $locked ? 0 : 1 }}"><button class="btn {{ $locked ? '' : 'line' }}">{{ $locked ? 'Haal het slot eraf' : 'Zet weer op slot' }}</button></form>
+</div>
 <div class="stats">
  <div class="stat"><b>{{ $open }}</b><span>nieuwe aanvragen</span></div>
  @foreach($counts as $l => $n)<div class="stat"><b>{{ $n }}</b><span>{{ $l }}</span></div>@endforeach
