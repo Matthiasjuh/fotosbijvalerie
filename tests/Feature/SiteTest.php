@@ -33,12 +33,12 @@ class SiteTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Valerie fotografie')->assertSee('Loveshoot')
             ->assertDontSee('Echte momenten in zacht')->assertDontSee('hoi!');
-        foreach (['/over-mij', '/bruiloft', '/portfolio', '/contact'] as $url) {
+        foreach (['/over-mij', '/trouwen', '/portfolio', '/contact', '/kennismaken', '/aanbod'] as $url) {
             $this->get($url)->assertOk()->assertSee('aria-controls="menu"', false);
         }
         $this->get('/over-mij')->assertSee('<figcaption>Valerie</figcaption>', false);
         $this->get('/contact?shoot=Gezinsshoot')->assertSee('<option selected>Gezinsshoot</option>', false);
-        $this->get('/fotoshoots')->assertOk()
+        $this->get('/aanbod')->assertOk()
             ->assertSee('Loveshoot')->assertSee('€225,-', false)->assertSee('€250,-', false)->assertSee('€ 225,-', false)
             ->assertSee('Extra persoon 7.50,-')
             ->assertSee('Boek je een zwangerschaps shoot en een Newborn shoot samen, dan krijg je 10% korting op de Newborn lifestyle fotoshoot.');
@@ -67,7 +67,7 @@ class SiteTest extends TestCase
     {
         $u = $this->admin();
         foreach (['/beheer', '/beheer/teksten', '/beheer/voorwaarden', '/beheer/shoots', '/beheer/shoots/create', '/beheer/shoots/1/edit',
-            '/beheer/posts', '/beheer/posts/create', '/beheer/posts/1/edit', '/beheer/fotos', '/beheer/aanvragen', '/beheer/account'] as $url) {
+            '/beheer/posts', '/beheer/posts/create', '/beheer/posts/1/edit', '/beheer/fotos', '/beheer/aanvragen', '/beheer/account', '/beheer/facturen', '/beheer/facturen/nieuw', '/beheer/facturen/nieuw?soort=offerte'] as $url) {
             $this->actingAs($u)->get($url)->assertOk();
         }
     }
@@ -93,9 +93,9 @@ class SiteTest extends TestCase
         Storage::disk('public')->assertExists($s->image);
         [$w] = getimagesizefromstring(Storage::disk('public')->get($s->image));
         $this->assertSame(2000, $w);
-        $this->get('/fotoshoots')->assertSee('Kerstshoot')->assertSee('€95,-', false);
+        $this->get('/aanbod')->assertSee('Kerstshoot')->assertSee('€95,-', false);
         $this->actingAs($u)->put("/beheer/shoots/{$s->id}", ['name' => 'Kerstshoot', 'price' => '€95,-'])->assertRedirect();
-        $this->get('/fotoshoots')->assertDontSee('Kerstshoot');
+        $this->get('/aanbod')->assertDontSee('Kerstshoot');
         $this->actingAs($u)->delete("/beheer/shoots/{$s->id}")->assertRedirect();
         $this->assertNull(Shoot::find($s->id));
     }

@@ -1,7 +1,7 @@
 @extends('site.layout')
-@section('title', 'Portfolio')
+@section('title', site('portfolio_title'))
 @section('content')
-<section class="page-hero"><p class="kicker">Portfolio</p><h1>Een kijkje in mijn werk</h1></section>
+@include('site.hero', ['k' => 'portfolio'])
 <section class="band" style="padding-top:10px"><div class="wrap">
  @if($photos->count())
  <div class="filters" id="filters" role="group" aria-label="Filter portfolio">

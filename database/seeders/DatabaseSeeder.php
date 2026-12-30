@@ -35,6 +35,10 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // Menu heet sinds 30-12-2026 "Trouwen" (Valerie); een opgeslagen oude titel meeverhuizen.
+        Setting::where('key', 'wedding_title')->where('value', 'Bruiloft')->update(['value' => 'Trouwen']);
+        \Illuminate\Support\Facades\Cache::forget('settings');
+
         if (! Setting::where('key', 'terms')->exists()) {
             Setting::put('terms', file_get_contents(resource_path('content/voorwaarden.md')));
         }
