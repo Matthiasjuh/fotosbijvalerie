@@ -4,9 +4,11 @@ Website voor fotograaf Valerie (@fotosbijvalerie): publieke site + eigen beheer 
 Laravel 13, SQLite, geen build-stap (plain CSS/JS in `public/`). Licht genoeg om als extra app naast KBM op dezelfde server te draaien.
 
 ## Wat Valerie zelf kan beheren (`/beheer`)
-- **Teksten**: homepage, Over mij, bruiloft, contactgegevens, KvK/btw, vaste foto's
-- **Shoots & prijzen**: toevoegen, wijzigen, verbergen, volgorde, foto
-- **Foto's**: meerdere tegelijk uploaden (automatisch verkleind tot 2000px), categorie, portfolio/fotostrook
+- **Pagina's en teksten**: elke tekst en vaste foto per pagina (Home, Over mij, Zo werkt het, Portfolio, Blog, Trouwen, Aanbod, Kennismaken, Contact), gegevens en factuurgegevens
+- **Aanbod (shoots)**: toevoegen, wijzigen, verbergen, volgorde, foto
+- **Foto's**: meerdere tegelijk uploaden (automatisch verkleind tot 2000px), categorie, portfolio en een fotorij per pagina
+- **Facturen en offertes**: met klant, regels (snel een shoot toevoegen), btw of kleineondernemersregeling, afdrukken/opslaan als pdf, offerte omzetten naar factuur, status en betaald
+- **Kennismaking**: formulier op `/kennismaken`; komt bij Aanvragen met het label "kennismaking"
 - **Blog**: berichten met omslagfoto, foto's in de tekst, concept of gepland publiceren
 - **Algemene voorwaarden**
 - **Aanvragen** uit het contactformulier (komen ook per mail binnen op het ingestelde e-mailadres)

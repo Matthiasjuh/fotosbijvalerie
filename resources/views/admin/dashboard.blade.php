@@ -12,13 +12,15 @@
   <a href="{{ route('admin.posts.create') }}"><b>Nieuw blogbericht</b><span>Schrijf een verhaal of tip</span></a>
   <a href="{{ route('admin.photos') }}"><b>Foto's toevoegen</b><span>Uploaden naar je portfolio</span></a>
   <a href="{{ route('admin.shoots.create') }}"><b>Nieuwe shoot of aanbieding</b><span>Met prijs en foto</span></a>
-  <a href="{{ route('admin.texts') }}"><b>Teksten aanpassen</b><span>Over mij, contact en meer</span></a>
+  <a href="{{ route('admin.texts') }}"><b>Teksten aanpassen</b><span>Elke pagina van je website</span></a>
+  <a href="{{ route('admin.documents.create', ['soort' => 'offerte']) }}"><b>Nieuwe offerte</b><span>Netjes, met je eigen gegevens</span></a>
+  <a href="{{ route('admin.documents.create', ['soort' => 'factuur']) }}"><b>Nieuwe factuur</b><span>Afdrukken of opslaan als pdf</span></a>
  </div>
 </div>
 <div class="card">
  <h2>Laatste aanvragen</h2>
  @forelse($latest as $i)
-  <div class="row"><div class="t"><b>{{ $i->name }} @if(! $i->handled)<span class="pill new">nieuw</span>@endif</b><span>{{ $i->shoot }} · {{ $i->created_at->translatedFormat('j M H:i') }} · {{ $i->email }}</span></div></div>
+  <div class="row"><div class="t"><b>{{ $i->name }} @if(! $i->handled)<span class="pill new">nieuw</span>@endif</b><span>{{ $i->type === 'kennismaking' ? 'Kennismaking' : $i->shoot }} · {{ $i->created_at->translatedFormat('j M H:i') }} · {{ $i->email }}</span></div></div>
  @empty
   <p style="color:var(--muted)">Nog geen aanvragen. Zodra iemand het contactformulier invult, zie je het hier en krijg je een mail.</p>
  @endforelse
