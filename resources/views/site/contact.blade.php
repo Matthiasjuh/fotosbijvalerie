@@ -7,6 +7,7 @@
   <li><span>E-mail</span><a href="mailto:{{ site('email') }}">{{ site('email') }}</a></li>
   @if(site('phone'))<li><span>Telefoon en WhatsApp</span><span>{{ site('phone') }}</span></li>@endif
   <li><span>Instagram</span><a href="https://www.instagram.com/{{ site('instagram') }}/" rel="noopener">{{ '@'.site('instagram') }}</a></li>
+  @if(site('address'))<li><span>Adres</span><span>{!! nl2br(e(site('address'))) !!}</span></li>@endif
   <li><span>Regio</span><span>{{ site('region') }}</span></li>
   <li><span>Eerst kennismaken?</span><a href="{{ route('meet') }}">{{ site('meet_button') }}</a></li>
  </ul>

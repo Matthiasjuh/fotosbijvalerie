@@ -8,12 +8,30 @@ use App\Models\Inquiry;
 use App\Models\Setting;
 use App\Models\Shoot;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Validation\Rule;
 
-class DocumentController extends Controller
+class DocumentController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        // Uitgeschakeld: alleen de overzichtspagina (met uitleg) is bereikbaar.
+        return [new Middleware(function ($request, $next) {
+            if (! config('site.documents_enabled') && ! $request->routeIs('admin.documents.index')) {
+                return redirect()->route('admin.documents.index');
+            }
+
+            return $next($request);
+        })];
+    }
+
     public function index(Request $request)
     {
+        if (! config('site.documents_enabled')) {
+            return view('admin.documents.disabled');
+        }
+
         $type = $request->query('soort') === 'offerte' ? 'offerte' : 'factuur';
         $docs = Document::where('type', $type)->orderByDesc('date')->orderByDesc('number')->paginate(30)->withQueryString();
         $open = Document::where('type', 'factuur')->whereIn('status', ['concept', 'verstuurd'])->get();

@@ -54,7 +54,7 @@ class DocumentWishesTest extends TestCase
         $this->assertSame('kennismaking', $inq->type);
         $this->assertSame('Koffie drinken', $inq->meet_how);
 
-        $this->actingAs($this->admin())->get('/beheer/aanvragen')->assertSee('kennismaking')->assertSee('Koffie drinken')->assertSee('Maak offerte');
+        $this->actingAs($this->admin())->get('/beheer/aanvragen')->assertSee('kennismaking')->assertSee('Koffie drinken')->assertDontSee('Maak offerte');
     }
 
     public function test_elke_pagina_tekst_is_te_bewerken(): void
@@ -92,6 +92,7 @@ class DocumentWishesTest extends TestCase
 
     public function test_offerte_maken_en_omzetten_naar_factuur(): void
     {
+        config(['site.documents_enabled' => true]);
         $u = $this->admin();
         $inq = Inquiry::create(['name' => 'Sanne de Vries', 'email' => 'sanne@example.com', 'shoot' => 'Gezinsshoot']);
         $this->actingAs($u)->get('/beheer/facturen/nieuw?soort=offerte&aanvraag='.$inq->id)->assertOk()
@@ -129,6 +130,7 @@ class DocumentWishesTest extends TestCase
 
     public function test_factuur_met_btw_rekent_het_btw_deel_uit(): void
     {
+        config(['site.documents_enabled' => true]);
         Setting::put('iban', 'NL00BANK0123456789');
         $this->actingAs($this->admin())->post('/beheer/facturen', [
             'type' => 'factuur', 'customer_name' => 'Jan', 'date' => now()->format('Y-m-d'), 'vat_rate' => '21',

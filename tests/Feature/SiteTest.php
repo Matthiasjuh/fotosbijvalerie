@@ -67,7 +67,7 @@ class SiteTest extends TestCase
     {
         $u = $this->admin();
         foreach (['/beheer', '/beheer/teksten', '/beheer/voorwaarden', '/beheer/shoots', '/beheer/shoots/create', '/beheer/shoots/1/edit',
-            '/beheer/posts', '/beheer/posts/create', '/beheer/posts/1/edit', '/beheer/fotos', '/beheer/aanvragen', '/beheer/account', '/beheer/facturen', '/beheer/facturen/nieuw', '/beheer/facturen/nieuw?soort=offerte'] as $url) {
+            '/beheer/posts', '/beheer/posts/create', '/beheer/posts/1/edit', '/beheer/fotos', '/beheer/aanvragen', '/beheer/account', '/beheer/facturen', '/beheer/instellingen'] as $url) {
             $this->actingAs($u)->get($url)->assertOk();
         }
     }
